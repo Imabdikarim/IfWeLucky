@@ -150,7 +150,7 @@ onBeforeUnmount(() => observer?.disconnect())
     <section class="menu-opening" aria-labelledby="morla-menu-title">
       <div class="menu-wrap">
         <div class="menu-topline">
-          <RouterLink class="return-link" to="/">← {{ t('menu.back') }}</RouterLink>
+        
       
         </div>
         <div class="opening-grid">

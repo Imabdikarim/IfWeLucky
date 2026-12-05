@@ -4,19 +4,20 @@ import { createRouter, createWebHistory } from 'vue-router'
 // Public pages
 import Home from './views/Home.vue'
 import MenuView from './views/MenuView.vue'
+import CheckBooking from './views/CheckBooking.vue'
 
 // Authentication
 import Auth from './views/Auth.vue'
 
-// Customer pages
+// Customer dashboard
 import Dashboard from './views/Dashboard.vue'
 import Book from './views/Book.vue'
 import MyBooking from './views/MyBooking.vue'
 
-// Staff pages
+// Staff
 import AdminBooking from './views/AdminBooking.vue'
 
-// Layouts
+// Layout
 import DashboardLayout from './layouts/DashboardLayout.vue'
 
 // Authentication store
@@ -26,9 +27,7 @@ const router = createRouter({
   history: createWebHistory(),
 
   routes: [
-    // =====================================
-    // PUBLIC WEBSITE
-    // =====================================
+    // Public website
     {
       path: '/',
       name: 'home',
@@ -49,9 +48,18 @@ const router = createRouter({
       }
     },
 
-    // =====================================
-    // PHONE & SMS AUTHENTICATION
-    // =====================================
+    // Public booking lookup
+    {
+      path: '/check-booking',
+      name: 'check-booking',
+      component: CheckBooking,
+      meta: {
+        layout: 'public',
+        title: 'Check booking'
+      }
+    },
+
+    // Phone and SMS verification
     {
       path: '/auth',
       name: 'auth',
@@ -63,9 +71,7 @@ const router = createRouter({
       }
     },
 
-    // =====================================
-    // CUSTOMER DASHBOARD
-    // =====================================
+    // Protected customer dashboard
     {
       path: '/portal',
       component: DashboardLayout,
@@ -107,9 +113,7 @@ const router = createRouter({
       ]
     },
 
-    // =====================================
-    // STAFF MANAGEMENT
-    // =====================================
+    // Staff management
     {
       path: '/admin-booking',
       name: 'admin',
@@ -122,9 +126,7 @@ const router = createRouter({
       }
     },
 
-    // =====================================
-    // FALLBACK ROUTE
-    // =====================================
+    // Unknown routes
     {
       path: '/:pathMatch(.*)*',
       redirect: { name: 'home' }
@@ -150,17 +152,14 @@ const router = createRouter({
   }
 })
 
-// =====================================
-// AUTHENTICATION GUARD
-// =====================================
-
+// Authentication guard
 router.beforeEach(async (to) => {
-  // Public pages are accessible without login.
+
+  // Home, menu and check booking are public.
   if (to.meta.layout === 'public') {
     return true
   }
 
-  // Restore authentication only when required.
   if (to.meta.requiresAuth || to.name === 'auth') {
     if (!auth.ready) {
       await restoreSession()
@@ -168,15 +167,14 @@ router.beforeEach(async (to) => {
   }
 
   const verified = Boolean(
-    auth.user?.verified && auth.user?.phone
+    auth.user?.verified &&
+    auth.user?.phone
   )
 
-  // Redirect unverified customers to authentication.
   if (to.meta.requiresAuth && !verified) {
     return { name: 'auth' }
   }
 
-  // Verified customers go directly to the dashboard.
   if (to.name === 'auth' && verified) {
     return { name: 'dashboard' }
   }
