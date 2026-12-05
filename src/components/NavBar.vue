@@ -8,7 +8,7 @@
 
       <nav :class="{ open }" aria-label="Main">
         <RouterLink to="/" @click="open = false">Home</RouterLink>
-        <RouterLink to="/menu" @click="open = false">menu</RouterLink>
+        <RouterLink to="/menu" @click="open = false">Menu</RouterLink>
         <RouterLink to="/my-booking" @click="open = false"
           >My booking</RouterLink
         >
