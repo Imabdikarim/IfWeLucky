@@ -1,18 +1,18 @@
 <template>
-  <main>
+  <main id="main-content">
     <!-- HERO -->
     <section class="hero" @mousemove="parallax" @mouseleave="reset">
       <div class="glow g1"></div><div class="glow g2"></div>
       <div class="wrap grid">
         <div class="copy">
-          <p class="kicker">{{ RESTAURANT.tagline }}</p>
-          <h1 aria-label="Maxaad inaga filaysaan?">
-            <span class="w" v-for="(w, i) in ['Maxaad', 'inaga', 'filaysaan?']" :key="w" :style="{ '--i': i }"><b>{{ w }}</b></span>
+          <p class="kicker">{{ tagline }}</p>
+          <h1 :aria-label="t('hero.h1')">
+            <span class="w" v-for="(w, i) in heroWords" :key="i" :style="{ '--i': i }"><b>{{ w }}</b></span>
           </h1>
-          <p class="lead">A table, a long evening, and a kitchen that is glad you came. Reserve yours in under a minute.</p>
+          <p class="lead">{{ t('hero.lead') }}</p>
           <div class="cta">
-            <RouterLink to="/book" class="btn">Book a table</RouterLink>
-            <RouterLink to="/my-booking" class="btn ghost">Find my booking</RouterLink>
+            <RouterLink to="/book" class="btn">{{ t('hero.book') }}</RouterLink>
+            <RouterLink to="/my-booking" class="btn ghost">{{ t('hero.find') }}</RouterLink>
           </div>
         </div>
 
@@ -33,8 +33,8 @@
             </svg>
 
             <div class="card">
-              <span>Now taking</span>
-              <strong>Reservations</strong>
+              <span>{{ t('hero.now') }}</span>
+              <strong>{{ t('hero.res') }}</strong>
               <i></i>
             </div>
 
@@ -55,7 +55,7 @@
           </div>
         </div>
       </div>
-      <a href="#open" class="scroll" aria-label="Scroll down"><i></i></a>
+      <a href="#open" class="scroll" :aria-label="t('hero.scroll')"><i></i></a>
     </section>
 
     <!-- NOW OPEN (envelope) -->
@@ -65,9 +65,9 @@
             :style="{ left: (i * 7.1) % 100 + '%', top: (i * 17) % 100 + '%', animationDelay: (i % 6) + 's', animationDuration: 7 + (i % 5) * 2 + 's' }"></span>
       <div class="wrap soon-grid">
         <div class="soon-copy" v-reveal>
-          <p class="kicker2">#{{ RESTAURANT.tagline }}</p>
-          <h2>Our doors are open,<br /><em>come and dine with us</em></h2>
-          <p class="soon-p">The wait is over. Open the envelope, then book your table at Morla Dining.</p>
+          <p class="kicker2">#{{ tagline }}</p>
+          <h2>{{ t('open.h2a') }}<br /><em>{{ t('open.h2b') }}</em></h2>
+          <p class="soon-p">{{ t('open.p') }}</p>
         </div>
 
         <div class="env-wrap">
@@ -75,8 +75,8 @@
             <div class="env-back"></div>
             <div class="paper">
               <div class="paper-text">
-                <span>New dining spot</span>
-                <strong>Now Open</strong>
+                <span>{{ t('open.paper1') }}</span>
+                <strong>{{ t('open.paper2') }}</strong>
               </div>
             </div>
             <div class="env-front"></div>
@@ -90,21 +90,21 @@
     <section class="moments">
       <div class="wrap">
         <header class="m-head" v-reveal>
-          <p class="kicker2">Inside Morla</p>
-          <h2>A look at <em>the evening</em></h2>
+          <p class="kicker2">{{ t('moments.kicker') }}</p>
+          <h2>{{ t('moments.h2a') }} <em>{{ t('moments.h2b') }}</em></h2>
         </header>
 
         <!-- 1. poster: 3D flip-in -->
-        <article class="scene" ref="scenes">
+        <article class="scene" >
           <figure class="shot a-flip">
             <span class="halo"></span>
             <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="190" ry="120" fill="none" stroke="#e6c9a0" stroke-opacity=".5" /><ellipse cx="200" cy="200" rx="190" ry="120" fill="none" stroke="#e6c9a0" stroke-opacity=".3" transform="rotate(60 200 200)" /></svg>
-            <div class="frame"><img src="/images/morla-poster.png" alt="Morla Dining: where taste and comfort meet" loading="lazy" /></div>
+            <div class="frame"><img src="/images/morla-poster.png" :alt="t('moments.posterAlt')" loading="lazy" /></div>
           </figure>
           <div class="cap cap-r">
             <span class="num">01</span>
-            <h3>Halka dhadhanka iyo raaxadu ku kulmaan</h3>
-            <p>Where taste and comfort meet. Plated with care, served without hurry.</p>
+            <h3>{{ t('moments.c1t') }}</h3>
+            <p>{{ t('moments.c1p') }}</p>
           </div>
         </article>
 
@@ -112,8 +112,9 @@
         <article class="book-scene" ref="bookEl" :class="{ go: bookGo }">
           <header class="book-head">
             <span class="num">02</span>
-            <h3>The menu</h3>
-            <p>Open the book and take a look inside.</p>
+            <h3>{{ t('moments.c2t') }}</h3>
+            <p>{{ t('moments.c2p') }}</p>
+            <RouterLink to="/menu" class="btn menu-preview-link">{{ t('moments.c2btn') }}</RouterLink>
           </header>
 
           <div class="book-stage">
@@ -122,11 +123,11 @@
                 <!-- base: right page of the second spread -->
                 <div class="pg pg-base">
                   <div class="pg-in">
-                    <small>Reservations</small>
-                    <h4>Your table is waiting</h4>
+                    <small>{{ t('hero.res') }}</small>
+                    <h4>{{ t('book.rt') }}</h4>
                     <i class="rule"></i>
-                    <p>Choose a day and a time, tell us how many of you are coming, and we will keep your table ready.</p>
-                    <RouterLink to="/book" class="mini-btn">Book a table</RouterLink>
+                    <p>{{ t('book.rp') }}</p>
+                    <RouterLink to="/book" class="mini-btn">{{ t('hero.book') }}</RouterLink>
                     <em class="folio">4</em>
                   </div>
                 </div>
@@ -135,24 +136,24 @@
                 <div class="leaf leaf2">
                   <div class="face front pg">
                     <div class="pg-in">
-                      <small>Our menu</small>
-                      <h4>Four courses, shared</h4>
+                      <small>{{ t('book.menu') }}</small>
+                      <h4>{{ t('book.mt') }}</h4>
                       <i class="rule"></i>
                       <ul>
-                        <li><b>To begin</b><span>Light plates to wake the table</span></li>
-                        <li><b>From the kitchen</b><span>Warm main dishes, made to share</span></li>
-                        <li><b>To finish</b><span>Something sweet to close the night</span></li>
-                        <li><b>To drink</b><span>Tea, coffee and fresh drinks</span></li>
+                        <li><b>{{ t('book.i1') }}</b><span>{{ t('book.i1d') }}</span></li>
+                        <li><b>{{ t('book.i2') }}</b><span>{{ t('book.i2d') }}</span></li>
+                        <li><b>{{ t('book.i3') }}</b><span>{{ t('book.i3d') }}</span></li>
+                        <li><b>{{ t('book.i4') }}</b><span>{{ t('book.i4d') }}</span></li>
                       </ul>
                       <em class="folio">2</em>
                     </div>
                   </div>
                   <div class="face back pg">
                     <div class="pg-in">
-                      <small>From our kitchen</small>
-                      <h4>Cooked with care</h4>
+                      <small>{{ t('book.kitchen') }}</small>
+                      <h4>{{ t('book.kt') }}</h4>
                       <i class="rule"></i>
-                      <p>Fresh ingredients, unhurried cooking and plates that arrive at the center of the table. Ask your host for today's dishes.</p>
+                      <p>{{ t('book.kp') }}</p>
                       <p class="sig">Morla Dining</p>
                       <em class="folio">3</em>
                     </div>
@@ -171,10 +172,10 @@
                   </div>
                   <div class="face back pg">
                     <div class="pg-in center">
-                      <small>Welcome</small>
-                      <h4>Barwaaqo ku soo dhawow</h4>
+                      <small>{{ t('book.welcome') }}</small>
+                      <h4>{{ t('book.wt') }}</h4>
                       <i class="rule"></i>
-                      <p>Welcome to Morla Dining, where your appetite finds its address.</p>
+                      <p>{{ t('book.wp') }}</p>
                       <em class="folio">1</em>
                     </div>
                   </div>
@@ -188,12 +189,12 @@
         <article class="scene">
           <figure class="shot a-sign">
             <span class="halo glowy"></span>
-            <div class="frame"><img src="/images/morla-sign.png" alt="The glowing Morla Dining sign" loading="lazy" /></div>
+            <div class="frame"><img src="/images/morla-sign.png" :alt="t('moments.signAlt')" loading="lazy" /></div>
           </figure>
           <div class="cap cap-r">
             <span class="num">03</span>
-            <h3>Follow the glow</h3>
-            <p>Find us at {{ RESTAURANT.address }}. Look for the warm light above the door.</p>
+            <h3>{{ t('moments.c3t') }}</h3>
+            <p>{{ t('moments.c3p', { addr: localText(RESTAURANT.address) }) }}</p>
           </div>
         </article>
 
@@ -201,12 +202,12 @@
         <article class="scene rev">
           <figure class="shot a-napkin">
             <span class="halo"></span>
-            <div class="frame"><img src="/images/morla-napkin.png" alt="A Morla Dining table setting with a wine napkin and wheat" loading="lazy" /></div>
+            <div class="frame"><img src="/images/morla-napkin.png" :alt="t('moments.tableAlt')" loading="lazy" /></div>
           </figure>
           <div class="cap cap-l">
             <span class="num">04</span>
-            <h3>Set for you</h3>
-            <p>Wine-red linen, gold details and a stem of wheat. Every table is laid before you arrive.</p>
+            <h3>{{ t('moments.c4t') }}</h3>
+            <p>{{ t('moments.c4p') }}</p>
           </div>
         </article>
       </div>
@@ -215,11 +216,11 @@
     <!-- HOW IT WORKS -->
     <section id="how" class="how">
       <div class="wrap">
-        <h2 v-reveal>Three steps to your table</h2>
+        <h2 v-reveal>{{ t('how.h2') }}</h2>
         <ol>
-          <li v-reveal="0"><span class="n">1</span><div><h3>Choose date and party size</h3><p>Pick the day and how many of you are coming, up to {{ MAX_PARTY }} guests.</p></div></li>
-          <li v-reveal="120"><span class="n">2</span><div><h3>Pick a time</h3><p>You see live availability. Times that are full are marked, so you never guess.</p></div></li>
-          <li v-reveal="240"><span class="n">3</span><div><h3>Keep your booking code</h3><p>We confirm by phone. Use your code and phone number any time to check your booking.</p></div></li>
+          <li v-reveal="0"><span class="n">1</span><div><h3>{{ t('how.s1') }}</h3><p>{{ t('how.s1p', { n: MAX_PARTY }) }}</p></div></li>
+          <li v-reveal="120"><span class="n">2</span><div><h3>{{ t('how.s2') }}</h3><p>{{ t('how.s2p') }}</p></div></li>
+          <li v-reveal="240"><span class="n">3</span><div><h3>{{ t('how.s3') }}</h3><p>{{ t('how.s3p') }}</p></div></li>
         </ol>
       </div>
     </section>
@@ -227,23 +228,24 @@
     <!-- MENU TABLE (placeholder: replace rows with the real dishes) -->
     <section id="menu" class="menu">
       <div class="wrap">
-        <h2 v-reveal>The menu</h2>
-        <p class="menu-note" v-reveal>Sample layout. Replace with the real dishes and prices.</p>
+        <h2 v-reveal>{{ t('moments.c2t') }}</h2>
+        <p class="menu-note" v-reveal>{{ t('menu.sample') }}</p>
         <div class="table-box" v-reveal="100">
           <table>
             <thead>
-              <tr><th>Course</th><th>Dish</th><th class="hide-sm">Description</th><th class="r">Price</th></tr>
+              <tr><th>{{ t('menu.tableCourse') }}</th><th>{{ t('menu.tableDish') }}</th><th class="hide-sm">{{ t('menu.tableDescription') }}</th><th class="r">{{ t('menu.tablePrice') }}</th></tr>
             </thead>
             <tbody>
-              <tr v-for="(m, i) in menu" :key="i">
-                <td class="course">{{ m.course }}</td>
-                <td class="dish">{{ m.dish }}</td>
-                <td class="hide-sm desc">{{ m.note }}</td>
+              <tr v-for="m in menu" :key="m.dish">
+                <td class="course">{{ t(`dishes.${m.course}.title`) }}</td>
+                <td class="dish">{{ t(`dishes.${m.dish}.name`) }}</td>
+                <td class="hide-sm desc">{{ t(`dishes.${m.dish}.description`) }}</td>
                 <td class="r dish">{{ m.price }}</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="menu-preview-actions"><RouterLink to="/menu" class="btn">{{ t('cta.b') }}</RouterLink></div>
       </div>
     </section>
 
@@ -251,16 +253,16 @@
     <section class="visit">
       <div class="wrap vgrid">
         <div v-reveal>
-          <h2>Find us at Kilax</h2>
-          <p class="addr">{{ RESTAURANT.address }}</p>
+          <h2>{{ t('visit.h2') }}</h2>
+          <p class="addr">{{ localText(RESTAURANT.address) }}</p>
           <div class="hours">
-            <p v-for="h in RESTAURANT.hours" :key="h.days"><span>{{ h.days }}</span><b>{{ h.time }}</b></p>
+            <p v-for="h in RESTAURANT.hours" :key="h.days"><span>{{ localDays(h.days) }}</span><b>{{ localText(h.time) }}</b></p>
           </div>
         </div>
         <div class="contact" v-reveal="150">
-          <a :href="'tel:' + RESTAURANT.phone.replace(/\s/g, '')"><small>Call</small>{{ RESTAURANT.phone }}</a>
-          <a :href="'mailto:' + RESTAURANT.email"><small>Email</small>{{ RESTAURANT.email }}</a>
-          <RouterLink to="/book" class="btn dark">Book a table</RouterLink>
+          <a :href="'tel:' + RESTAURANT.phone.replace(/\s/g, '')"><small>{{ t('visit.call') }}</small>{{ RESTAURANT.phone }}</a>
+          <a :href="'mailto:' + RESTAURANT.email"><small>{{ t('visit.email') }}</small>{{ RESTAURANT.email }}</a>
+          <RouterLink to="/book" class="btn dark">{{ t('hero.book') }}</RouterLink>
         </div>
       </div>
     </section>
@@ -268,9 +270,15 @@
 </template>
 
 <script setup>
-import { reactive, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, reactive, ref, onMounted, onBeforeUnmount } from 'vue'
 import { RESTAURANT, MAX_PARTY } from '../config'
 import { vReveal } from '../composables'
+import { localDays, localText, t } from '../i18n.js'
+import LangSwitch from '../components/LangSwitch.vue'
+
+const heroWords = computed(() => t('hero.h1').split(/\s+/))
+const tagline = computed(() => typeof RESTAURANT.tagline === 'object' && localText(RESTAURANT.tagline)
+  || t('hero.tagline'))
 
 /* hero plate tilt */
 const tilt = reactive({})
@@ -292,7 +300,7 @@ const bookGo = ref(false)
 let ioEnv, ioShot, ioBook, raf
 
 function updateParallax() {
-  document.querySelectorAll('.shot .frame img').forEach((img) => {
+  document.querySelectorAll('#main-content .shot .frame img').forEach((img) => {
     const r = img.getBoundingClientRect()
     const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight
     img.style.setProperty('--py', (p * -28).toFixed(1) + 'px')
@@ -308,7 +316,7 @@ onMounted(() => {
   ioShot = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); ioShot.unobserve(e.target) }
   }), { threshold: 0.3 })
-  document.querySelectorAll('.shot, .cap').forEach((el) => ioShot.observe(el))
+  document.querySelectorAll('#main-content .shot, #main-content .cap').forEach((el) => ioShot.observe(el))
 
   ioBook = new IntersectionObserver(([en]) => { if (en.isIntersecting) { bookGo.value = true; ioBook.disconnect() } }, { threshold: 0.55 })
   if (bookEl.value) ioBook.observe(bookEl.value)
@@ -319,21 +327,26 @@ onMounted(() => {
 onBeforeUnmount(() => {
   ioEnv && ioEnv.disconnect(); ioShot && ioShot.disconnect(); ioBook && ioBook.disconnect()
   removeEventListener('scroll', onScroll)
+  if (raf) cancelAnimationFrame(raf)
 })
 
-/* PLACEHOLDER MENU: replace with real items. */
+// The homepage preview uses the same sample dish names as the full menu.
 const menu = [
-  { course: 'Starters', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Starters', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Mains', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Mains', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Mains', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Desserts', dish: 'Dish name', note: 'Short description', price: '—' },
-  { course: 'Drinks', dish: 'Drink name', note: 'Short description', price: '—' },
+  { course: 'starters', dish: 'flatbread', price: '—' },
+  { course: 'starters', dish: 'prawns', price: '—' },
+  { course: 'mains', dish: 'fish', price: '—' },
+  { course: 'mains', dish: 'shortRib', price: '—' },
+  { course: 'mains', dish: 'chicken', price: '—' },
+  { course: 'desserts', dish: 'pudding', price: '—' },
+  { course: 'drinks', dish: 'cooler', price: '—' },
 ]
 </script>
 
 <style scoped>
+.home-language { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); display: flex; justify-content: flex-end; z-index: 3; }
+.menu-preview-link { margin-top: 1rem; }
+.menu-preview-actions { display: flex; justify-content: center; margin-top: 1.8rem; }
+
 /* ---------- HERO ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 8rem 0 5rem; overflow: hidden;
   background: radial-gradient(120% 90% at 80% 20%, var(--maroon-700), var(--maroon-900) 55%, var(--maroon-950)); }
