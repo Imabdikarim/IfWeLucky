@@ -1,17 +1,34 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
+
+// Public pages
 import Home from './views/Home.vue'
+import MenuView from './views/MenuView.vue'
+
+// Authentication
+import Auth from './views/Auth.vue'
+
+// Customer pages
+import Dashboard from './views/Dashboard.vue'
 import Book from './views/Book.vue'
 import MyBooking from './views/MyBooking.vue'
+
+// Staff pages
 import AdminBooking from './views/AdminBooking.vue'
 
+// Layouts
 import DashboardLayout from './layouts/DashboardLayout.vue'
+
+// Authentication store
 import { auth, restoreSession } from './store/auth'
 
 const router = createRouter({
   history: createWebHistory(),
 
   routes: [
-    // Public website — no authentication
+    // =====================================
+    // PUBLIC WEBSITE
+    // =====================================
     {
       path: '/',
       name: 'home',
@@ -22,26 +39,42 @@ const router = createRouter({
       }
     },
 
-    // Phone and SMS authentication
+    {
+      path: '/menu',
+      name: 'menu',
+      component: MenuView,
+      meta: {
+        layout: 'public',
+        title: 'Our menu'
+      }
+    },
+
+    // =====================================
+    // PHONE & SMS AUTHENTICATION
+    // =====================================
     {
       path: '/auth',
       name: 'auth',
       component: Auth,
       meta: {
         layout: 'auth',
-        title: 'Verify your phone'
+        title: 'Verify your phone',
+        bare: true
       }
     },
 
-    // Customer dashboard
+    // =====================================
+    // CUSTOMER DASHBOARD
+    // =====================================
     {
       path: '/portal',
       component: DashboardLayout,
-      redirect: '/dashboard',
+      redirect: { name: 'dashboard' },
 
       meta: {
         layout: 'dashboard',
-        requiresAuth: true
+        requiresAuth: true,
+        bare: true
       },
 
       children: [
@@ -49,24 +82,34 @@ const router = createRouter({
           path: '/dashboard',
           name: 'dashboard',
           component: Dashboard,
-          meta: { title: 'Dashboard' }
+          meta: {
+            title: 'Dashboard'
+          }
         },
+
         {
           path: '/book',
           name: 'book',
           component: Book,
-          meta: { title: 'Reserve a table' }
+          meta: {
+            title: 'Reserve a table'
+          }
         },
+
         {
           path: '/my-booking',
           name: 'my-booking',
           component: MyBooking,
-          meta: { title: 'My reservations' }
+          meta: {
+            title: 'My reservations'
+          }
         }
       ]
     },
 
-    // Staff page
+    // =====================================
+    // STAFF MANAGEMENT
+    // =====================================
     {
       path: '/admin-booking',
       name: 'admin',
@@ -74,48 +117,50 @@ const router = createRouter({
       meta: {
         layout: 'admin',
         title: 'Staff bookings',
-        admin: true
+        admin: true,
+        bare: true
       }
     },
 
-    // Unknown pages return to homepage
+    // =====================================
+    // FALLBACK ROUTE
+    // =====================================
     {
       path: '/:pathMatch(.*)*',
-      redirect: '/'
+      redirect: { name: 'home' }
     }
-    { path: "/", name: "home", component: Home },
-    {
-      path: "/book",
-      name: "book",
-      component: Book,
-      meta: { title: "Reserve a table" },
-    },
-    {
-      path: "/my-booking",
-      name: "my-booking",
-      component: MyBooking,
-      meta: { title: "Find my booking" },
-    },
-    {
-      path: "/admin-booking",
-      name: "admin",
-      component: AdminBooking,
-      meta: { title: "Staff bookings", admin: true },
-    },
-    { path: "/menu", name: "menu", component: MenuView },
-    { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
 
-  scrollBehavior: () => ({ top: 0 })
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth'
+      }
+    }
+
+    return {
+      top: 0,
+      behavior: 'smooth'
+    }
+  }
 })
 
+// =====================================
+// AUTHENTICATION GUARD
+// =====================================
+
 router.beforeEach(async (to) => {
-  // Public homepage never requires authentication
+  // Public pages are accessible without login.
   if (to.meta.layout === 'public') {
     return true
   }
 
-  // Restore session only when needed
+  // Restore authentication only when required.
   if (to.meta.requiresAuth || to.name === 'auth') {
     if (!auth.ready) {
       await restoreSession()
@@ -126,12 +171,12 @@ router.beforeEach(async (to) => {
     auth.user?.verified && auth.user?.phone
   )
 
-  // Protect customer dashboard
+  // Redirect unverified customers to authentication.
   if (to.meta.requiresAuth && !verified) {
     return { name: 'auth' }
   }
 
-  // Already logged in
+  // Verified customers go directly to the dashboard.
   if (to.name === 'auth' && verified) {
     return { name: 'dashboard' }
   }
@@ -140,5 +185,3 @@ router.beforeEach(async (to) => {
 })
 
 export default router
-  scrollBehavior: () => ({ top: 0, behavior: "smooth" }),
-});
